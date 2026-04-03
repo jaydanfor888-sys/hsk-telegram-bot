@@ -1,0 +1,181 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--tg-theme-bg-color, #ffffff);
+    color: var(--tg-theme-text-color, #000000);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    background-color: var(--tg-theme-secondary-bg-color, #f4f4f5);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--tg-theme-link-color, #2481cc);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 20px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.tab-btn.active {
+    opacity: 1;
+    border-bottom: 2px solid var(--tg-theme-link-color, #2481cc);
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+h3 {
+    text-align: center;
+    margin-top: 0;
+}
+
+/* Flashcard Styles */
+.flashcard-container {
+    perspective: 1000px;
+    height: 250px;
+    margin: 20px 0;
+}
+
+.flashcard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 12px;
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background-color: var(--tg-theme-bg-color, #fff);
+    border: 1px solid var(--tg-theme-secondary-bg-color, #eee);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background-color: var(--tg-theme-secondary-bg-color, #f9f9f9);
+}
+
+#card-hanzi {
+    font-size: 48px;
+    margin: 0;
+}
+
+#card-pinyin {
+    font-size: 24px;
+    margin: 0 0 10px 0;
+    color: var(--tg-theme-hint-color, #999);
+}
+
+#card-meaning {
+    font-size: 20px;
+    padding: 0 15px;
+}
+
+.hint {
+    text-align: center;
+    color: var(--tg-theme-hint-color, #999);
+    font-size: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--tg-theme-button-color, #2481cc);
+    color: var(--tg-theme-button-text-color, #fff);
+}
+
+.btn-danger {
+    background-color: #ff3b30;
+    color: white;
+}
+
+.btn-success {
+    background-color: #34c759;
+    color: white;
+}
+
+/* Settings Styles */
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: var(--tg-theme-secondary-bg-color, #eee);
+    border-radius: 8px;
+}
+
+input[type="time"] {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.main-btn {
+    width: 100%;
+}
+
+#save-status {
+    text-align: center;
+    margin-top: 15px;
+    color: #34c759;
+}
+
+.btn-icon { background: none; border: none; font-size: 24px; cursor: pointer; position: absolute; top: 10px; right: 10px; padding: 5px; opacity: 0.7; transition: opacity 0.2s; }
+.btn-icon:active { opacity: 1; transform: scale(1.1); }
